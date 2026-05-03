@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, Calendar } from "lucide-react";
+import { useAppContext } from "@/context/AppContext";
 
 // Mock Election Schedule Data for Indian States
 const SCHEDULE_DATA = [
@@ -14,7 +15,6 @@ const SCHEDULE_DATA = [
   { state: "Gujarat", type: "Municipal Election", date: "Mar 10, 2027", status: "Upcoming" },
 ];
 
-import { useAppContext } from "@/context/AppContext";
 
 export default function SchedulePage() {
   const { zipCode } = useAppContext();
