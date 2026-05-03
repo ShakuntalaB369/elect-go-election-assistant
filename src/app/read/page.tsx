@@ -28,9 +28,14 @@ export default function ReadPage() {
 
         <div className="w-full text-center mb-12">
           <h1 className="text-4xl md:text-6xl font-extrabold mb-4 text-emerald-400">Read Mode</h1>
-          <p className="text-xl text-zinc-300 font-medium max-w-2xl mx-auto">
+          <p className="text-xl text-zinc-300 font-medium max-w-2xl mx-auto mb-4">
             High-contrast visual flow. Use your keyboard to navigate through the steps.
           </p>
+          {zipCode && (
+            <div className="inline-block bg-emerald-900/20 border border-emerald-500/30 rounded-full px-6 py-2 text-emerald-400 text-sm font-bold shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+              Closest Booth Found for Zip: {zipCode}
+            </div>
+          )}
         </div>
 
         {/* Interactive Progress Bar */}

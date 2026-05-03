@@ -3,9 +3,18 @@
 import VoterScene from "@/components/VoterScene";
 import Link from "next/link";
 import { useAppContext } from "@/context/AppContext";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
   const { t, zipCode, setZipCode } = useAppContext();
+  const router = useRouter();
+
+  const handleSearch = () => {
+    if (zipCode.trim()) {
+      // For the demo, any search redirects to the schedule page
+      router.push("/schedule");
+    }
+  };
 
   return (
     <main className="min-h-screen flex flex-col items-center p-4 sm:p-6 md:p-12 pb-24 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-800 via-zinc-950 to-black pt-20 sm:pt-24">
@@ -25,11 +34,15 @@ export default function Home() {
           type="text"
           value={zipCode}
           onChange={(e) => setZipCode(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleSearch()}
           placeholder={t("location_placeholder")}
           className="w-full bg-transparent text-white placeholder-zinc-500 py-3 sm:py-4 outline-none text-sm sm:text-lg"
           aria-label={t("location_placeholder")}
         />
-        <button className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 sm:py-4 px-4 sm:px-8 transition-colors h-full text-sm sm:text-base">
+        <button 
+          onClick={handleSearch}
+          className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 sm:py-4 px-4 sm:px-8 transition-colors h-full text-sm sm:text-base"
+        >
           {t("search")}
         </button>
       </div>

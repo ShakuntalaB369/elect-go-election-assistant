@@ -14,7 +14,11 @@ const SCHEDULE_DATA = [
   { state: "Gujarat", type: "Municipal Election", date: "Mar 10, 2027", status: "Upcoming" },
 ];
 
+import { useAppContext } from "@/context/AppContext";
+
 export default function SchedulePage() {
+  const { zipCode } = useAppContext();
+  
   return (
     <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-800 via-zinc-950 to-black p-6 md:p-12 text-white flex flex-col items-center">
       <div className="w-full max-w-5xl flex flex-col items-center pt-16">
@@ -36,6 +40,14 @@ export default function SchedulePage() {
           <p className="text-xl text-zinc-400 font-medium max-w-2xl mx-auto">
             Find the upcoming election dates for your state or city.
           </p>
+          
+          {zipCode && (
+            <div className="mt-8 p-6 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl animate-in fade-in slide-in-from-bottom-4 duration-700">
+              <p className="text-emerald-400 font-bold mb-2 uppercase tracking-widest text-xs">Recommended Booth for Zip: {zipCode}</p>
+              <h3 className="text-2xl font-bold text-white mb-1">Community Center, Sector 4</h3>
+              <p className="text-zinc-400">Walking distance from your location. Please carry your Voter ID.</p>
+            </div>
+          )}
         </div>
 
         <div className="w-full bg-zinc-900/50 backdrop-blur-md border border-zinc-700/50 rounded-3xl overflow-hidden shadow-2xl">
