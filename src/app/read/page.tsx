@@ -14,7 +14,7 @@ const STEPS = [
 ];
 
 export default function ReadPage() {
-  const { currentStep, setCurrentStep } = useAppContext();
+  const { currentStep, setCurrentStep, zipCode } = useAppContext();
 
   return (
     <main className="min-h-screen flex flex-col items-center p-6 md:p-12 pb-40 text-white bg-zinc-950">
